@@ -32,7 +32,7 @@ Ist der Server nicht erreichbar, erscheint eine eigene Fehlerseite mit „Erneut
 - Abmelden löscht Cookies und gespeicherte Daten der Webseite in der App
 
 ## Bauen
-Benötigt JDK 21 und das Android SDK (per Homebrew: `openjdk@21`, `android-commandlinetools`) – kein Android Studio nötig.
+Benötigt JDK 21 und das Android SDK (Build: Android Gradle Plugin 9.5 mit eingebautem Kotlin 2.4, Gradle 9.9) (per Homebrew: `openjdk@21`, `android-commandlinetools`) – kein Android Studio nötig.
 
 ```bash
 ./build-apk.sh

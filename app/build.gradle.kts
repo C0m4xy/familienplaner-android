@@ -1,10 +1,10 @@
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    id("com.android.application")  // AGP 9: Kotlin ist eingebaut, kein eigenes Kotlin-Plugin mehr
 }
 
 // Eigener Signierschlüssel (wird von build-apk.sh angelegt) – nötig, damit Updates
@@ -22,8 +22,8 @@ android {
         applicationId = "de.comaxy.familienplaner"
         minSdk = 34          // Android 14
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 9
+        versionName = "1.8"
         // Datum des Builds (wird auf der Startseite angezeigt)
         buildConfigField("String", "BUILD_DATE",
             "\"" + LocalDate.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy")) + "\"")
@@ -53,14 +53,15 @@ android {
     buildFeatures { buildConfig = true }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
-    kotlinOptions { jvmTarget = "17" }
 }
 
+kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_21) } }
+
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     // Passkeys (WebAuthn) im eingebetteten Browser
-    implementation("androidx.webkit:webkit:1.14.0")
+    implementation("androidx.webkit:webkit:1.18.0")
 }
